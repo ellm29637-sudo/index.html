@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sleep & Study Balancer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4e73df;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2e59d9;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Sleep & Study Balancer</h1>
+
+    <div class="input-group">
+        <label for="study">Study Hours:</label>
+        <input type="number" id="study" min="0" max="24">
+    </div>
+
+    <div class="input-group">
+        <label for="sleep">Sleep Hours:</label>
+        <input type="number" id="sleep" min="0" max="24">
+    </div>
+
+    <button onclick="checkBalance()">Check Balance</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function checkBalance() {
+    let study = parseFloat(document.getElementById("study").value);
+    let sleep = parseFloat(document.getElementById("sleep").value);
+    let result = document.getElementById("result");
+
+    if (isNaN(study) || isNaN(sleep)) {
+        result.innerHTML = "Please enter both values.";
+        result.style.color = "red";
+        return;
+    }
+
+    if (sleep < 6) {
+        result.innerHTML = "⚠️ You need more sleep!";
+        result.style.color = "orange";
+    } else if (study > 10) {
+        result.innerHTML = "⚠️ Too much study! Take breaks.";
+        result.style.color = "orange";
+    } else if (sleep >= 7 && sleep <= 9 && study >= 4 && study <= 8) {
+        result.innerHTML = "✅ Great balance! Keep it up!";
+        result.style.color = "green";
+    } else {
+        result.innerHTML = "ℹ️ Try adjusting your schedule.";
+        result.style.color = "blue";
+    }
+}
+</script>
+
+</body>
+</html>
